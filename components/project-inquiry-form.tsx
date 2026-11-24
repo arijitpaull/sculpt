@@ -197,7 +197,7 @@ export default function ProjectInquiryForm() {
       })
       setIsSubmitted(true)
     } catch (err) {
-      setError("Something went wrong sending your inquiry. Please try again, or email us directly at admin@sculpt.work.")
+      setError("Something went wrong sending your inquiry. Please try again, or email us directly at contact@sculpt.work.")
     } finally {
       setIsSubmitting(false)
     }

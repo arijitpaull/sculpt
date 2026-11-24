@@ -25,7 +25,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: "email",
     name: "Email",
-    url: "mailto:admin@sculpt.work",
+    url: "mailto:contact@sculpt.work",
     icon: "Mail",
     ariaLabel: "Send us an email",
   },

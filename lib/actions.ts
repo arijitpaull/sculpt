@@ -285,7 +285,7 @@ export async function sendEmail(data: EmailData) {
               </p>
               <div class="contact-info">
                 <p style="margin: 5px 0;">
-                  <a href="mailto:admin@sculpt.work" class="contact-link">admin@sculpt.work</a>
+                  <a href="mailto:contact@sculpt.work" class="contact-link">contact@sculpt.work</a>
                 </p>
                 <p style="margin: 5px 0;">
                   <a href="https://www.sculptvisions.in" class="contact-link">sculptvisions.in</a>
@@ -492,7 +492,7 @@ export async function sendProjectInquiry(data: ProjectInquiryData) {
                 This is an automated response confirming we've received your inquiry.
               </p>
               <div style="font-size:14px; color:#EAEFFF; opacity:0.8;">
-                <p style="margin:5px 0;"><a href="mailto:admin@sculpt.work" style="color:#EAEFFF; text-decoration:none;">admin@sculpt.work</a></p>
+                <p style="margin:5px 0;"><a href="mailto:contact@sculpt.work" style="color:#EAEFFF; text-decoration:none;">contact@sculpt.work</a></p>
                 <p style="margin:5px 0;"><a href="https://www.sculptvisions.in" style="color:#EAEFFF; text-decoration:none;">sculptvisions.in</a></p>
               </div>
             </div>

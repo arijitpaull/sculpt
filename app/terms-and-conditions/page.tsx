@@ -11,7 +11,7 @@ export const metadata = {
   },
 }
 
-const email = siteConfig.contact.email
+const email = siteConfig.contact.supportEmail
 
 export default function TermsPage() {
   return (

@@ -259,7 +259,7 @@ export default function RootLayout({
                   contactPoint: {
                     "@type": "ContactPoint",
                     telephone: "+91-9650639071",
-                    email: "admin@sculpt.work",
+                    email: "contact@sculpt.work",
                     contactType: "Customer Service",
                     availableLanguage: ["English", "Hindi"],
                     areaServed: "Worldwide"
@@ -380,7 +380,7 @@ export default function RootLayout({
                   },
                   url: "https://www.sculptvisions.in",
                   telephone: "+91-9650639071",
-                  email: "admin@sculpt.work",
+                  email: "contact@sculpt.work",
                   openingHoursSpecification: {
                     "@type": "OpeningHoursSpecification",
                     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -588,7 +588,7 @@ export default function RootLayout({
           <div itemProp="contactPoint" itemScope itemType="https://schema.org/ContactPoint">
             <meta itemProp="contactType" content="Customer Service" />
             <meta itemProp="telephone" content="+91-9650639071" />
-            <meta itemProp="email" content="admin@sculpt.work" />
+            <meta itemProp="email" content="contact@sculpt.work" />
           </div>
         </div>
 

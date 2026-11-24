@@ -20,6 +20,7 @@ export interface SiteConfig {
   }
   contact: {
     email: string
+    supportEmail: string
     phone?: string
   }
   company: {
@@ -51,6 +52,7 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: "admin@sculpt.work",
+    supportEmail: "contact@sculpt.work", // shown on the legal pages for questions and requests
     phone: "+91 9650639071", // Optional
   },
   company: {
