@@ -367,7 +367,7 @@ export default function RootLayout({
                   name: "SCULPT Development Agency",
                   image: "https://www.sculptvisions.in/images/s_banner.webp",
                   description: "Expert app development agency providing custom software solutions, mobile apps, and AI tools for businesses worldwide.",
-                  priceRange: "$500-$50000",
+                  priceRange: "$3000-$50000",
                   address: {
                     "@type": "PostalAddress",
                     addressRegion: "Delhi",

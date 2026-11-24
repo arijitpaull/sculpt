@@ -296,6 +296,10 @@ export default function ClientProjectPage({ project }: ClientProjectPageProps) {
               <p className="mt-2 text-sm opacity-70">
                 © {new Date().getFullYear()} {siteConfig.company.name} All rights reserved.
               </p>
+              <nav className="mt-3 flex justify-center md:justify-start gap-5 text-sm opacity-70">
+                <Link href="/privacy-policy" className="hover:opacity-100 hover:underline underline-offset-4">Privacy Policy</Link>
+                <Link href="/terms-and-conditions" className="hover:opacity-100 hover:underline underline-offset-4">Terms &amp; Conditions</Link>
+              </nav>
             </div>
           </div>
         </footer>

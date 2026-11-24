@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import type React from "react"
 
 import { useState } from "react"
@@ -539,6 +541,15 @@ export default function ProjectInquiryForm() {
         >
           {error}
         </motion.div>
+      )}
+
+      {step === TOTAL_STEPS && (
+        <p className="mt-8 text-xs text-[#EAEFFF]/50">
+          By submitting, you agree to our{" "}
+          <Link href="/privacy-policy" target="_blank" className="underline underline-offset-2 hover:text-[#EAEFFF]">Privacy Policy</Link>
+          {" "}and{" "}
+          <Link href="/terms-and-conditions" target="_blank" className="underline underline-offset-2 hover:text-[#EAEFFF]">Terms</Link>.
+        </p>
       )}
 
       <div className="flex justify-between mt-10">

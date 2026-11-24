@@ -774,6 +774,15 @@ ${formData.details}
           </div>
         )}
 
+        {step === 3 && (
+          <p className="mt-6 text-xs text-[#EAEFFF]/50">
+            By submitting, you agree to our{" "}
+            <Link href="/privacy-policy" target="_blank" className="underline underline-offset-2 hover:text-[#EAEFFF]">Privacy Policy</Link>
+            {" "}and{" "}
+            <Link href="/terms-and-conditions" target="_blank" className="underline underline-offset-2 hover:text-[#EAEFFF]">Terms</Link>.
+          </p>
+        )}
+
         <div className="flex justify-between mt-8">
           {step > 1 ? (
             <button
@@ -1628,7 +1637,7 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          A 50% advance secures your slot in our build queue. Projects start from $999, you'll know the full cost upfront with no hidden fees, ever.
+          A 50% advance secures your slot in our build queue. Projects start from $3,000, you'll know the full cost upfront with no hidden fees, ever.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           {["50% advance", "Fixed pricing", "Slot confirmed", "No hidden costs"].map((tag) => (
@@ -1829,6 +1838,10 @@ export default function Home() {
             <p className="mt-4 text-sm opacity-70">
               © {new Date().getFullYear()} {siteConfig.company.name} All rights reserved.
             </p>
+            <nav className="mt-3 flex justify-center md:justify-start gap-5 text-sm opacity-70">
+              <Link href="/privacy-policy" className="hover:opacity-100 hover:underline underline-offset-4">Privacy Policy</Link>
+              <Link href="/terms-and-conditions" className="hover:opacity-100 hover:underline underline-offset-4">Terms &amp; Conditions</Link>
+            </nav>
           </div>
 
         </div>
