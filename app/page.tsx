@@ -34,7 +34,7 @@ const ProjectGallery = dynamic(
   { loading: () => <div className="h-48" />, ssr: false }
 )
 const ServicesSection = dynamic(
-  () => import("@/components/services-bento"),
+  () => import("@/components/services-unfold"),
   { loading: () => <div className="h-48" />, ssr: false }
 )
 const PricingSection = dynamic(
@@ -1734,6 +1734,26 @@ export default function Home() {
       </div>
     ),
   },
+  {
+    title: "Marketing",
+    content: (
+      <div className="space-y-6 pb-4">
+        <span className="inline-block px-3 py-1 border border-[#EAEFFF]/25 rounded-full text-[#EAEFFF]/70 text-sm">
+          Coming soon
+        </span>
+        <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
+          Once your app is live, the next job is getting it in front of people. Soon we will run that too: launch campaigns, App Store optimisation, social content and ads, measured in installs and revenue.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-6">
+          {["Launch campaigns", "App Store optimisation", "Social content", "Ads"].map((tag) => (
+            <span key={tag} className="px-4 py-2 bg-[#EAEFFF]/5 border border-[#EAEFFF]/10 rounded-full text-[#EAEFFF]/50 text-base">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    ),
+  },
 ]} />
 </section>
 
@@ -1748,8 +1768,12 @@ export default function Home() {
 
 
 
+      </main>
+
+      {/* Build With Us + footer fill one full screen, so nothing from Services peeks into it */}
+      <div className="relative flex min-h-[100svh] flex-col">
         {/* Build With Us Section */}
-        <section id="contact" className="py-32 px-6 relative">
+        <section id="contact" className="relative flex flex-1 items-center justify-center px-6 py-24">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -1776,10 +1800,9 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
-      </main>
 
       {/* Footer */}
-      <footer className="py-12 px-6 relative overflow-visible">
+      <footer className="py-10 px-6 md:px-8 relative overflow-visible">
         <div
           className="absolute bottom-0 left-0 right-0 pointer-events-none overflow-hidden"
           style={{ height: '1000px', zIndex: -2 }}
@@ -1804,12 +1827,28 @@ export default function Home() {
           }}
         />
           
-          <div className="text-center md:text-right mb-10 md:mb-1">
+        {/* One row on desktop: legal at the far left, "Want to work at SCULPT?" at the far right */}
+        <div className="relative z-10 flex flex-col-reverse items-center gap-10 md:flex-row md:items-end md:justify-between">
+          <div className="text-center md:text-left">
+            <Link href="/" className="block">
+              <div className="text-xl font-bold tracking-tighter text-[#101010] md:text-[#EAEFFF]">
+                {siteConfig.name}
+              </div>
+            </Link>
+            <p className="mt-3 text-sm font-medium text-[#101010]/80 md:text-[#EAEFFF]/80">
+              © {new Date().getFullYear()} {siteConfig.company.name} All rights reserved.
+            </p>
+            <nav className="mt-2 flex justify-center gap-5 text-sm font-medium text-[#101010]/80 md:justify-start md:text-[#EAEFFF]/80">
+              <Link href="/privacy-policy" className="hover:underline underline-offset-4">Privacy Policy</Link>
+              <Link href="/terms-and-conditions" className="hover:underline underline-offset-4">Terms &amp; Conditions</Link>
+            </nav>
+          </div>
 
-            <p 
-              className="text-3xl md:text-5xl mb-2" 
-              style={{ 
-                color: '#EAEFFF', 
+          <div className="text-center md:text-right">
+            <p
+              className="text-3xl md:text-5xl mb-2"
+              style={{
+                color: '#EAEFFF',
                 opacity: 0.7,
                 fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
                 fontWeight: 'bold'
@@ -1828,24 +1867,9 @@ export default function Home() {
               <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#EAEFFF] transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
             </button>
           </div>
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center relative z-10">
-          <div className="mb-6 md:mb-0">
-            <Link href="/" className="block">
-              <div className="text-xl font-bold tracking-tighter text-[#EAEFFF]">
-                {siteConfig.name}
-              </div>
-            </Link>
-            <p className="mt-4 text-sm opacity-70">
-              © {new Date().getFullYear()} {siteConfig.company.name} All rights reserved.
-            </p>
-            <nav className="mt-3 flex justify-center md:justify-start gap-5 text-sm opacity-70">
-              <Link href="/privacy-policy" className="hover:opacity-100 hover:underline underline-offset-4">Privacy Policy</Link>
-              <Link href="/terms-and-conditions" className="hover:opacity-100 hover:underline underline-offset-4">Terms &amp; Conditions</Link>
-            </nav>
-          </div>
-
         </div>
       </footer>
+      </div>
     </>
   )
 }
