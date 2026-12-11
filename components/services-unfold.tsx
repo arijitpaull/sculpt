@@ -51,8 +51,8 @@ const SERVICES: Service[] = [
   },
   {
     title: "Mobile Apps",
-    pitch: "Native-quality iOS & Android from a single Flutter codebase. Both stores, shipped in 60 days.",
-    tags: ["Flutter", "iOS", "Android", "Supabase"],
+    pitch: "Native-quality iOS & Android from a single Flutter or React Native codebase. Both stores, shipped in 30 days.",
+    tags: ["Flutter", "React Native", "iOS", "Android", "Supabase"],
     art: MobileArt,
     projects: ["legacystep", "kaching"],
   },

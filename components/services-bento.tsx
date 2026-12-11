@@ -291,7 +291,7 @@ export default function ServicesSection() {
                   <h3 className="text-[#EAEFFF] font-bold">Mobile Apps</h3>
                 </div>
                 <p className="text-[#EAEFFF]/55 text-sm font-bold leading-relaxed">
-                  Native-quality iOS & Android from a single Flutter codebase. Both stores, shipped in 60 days.
+                  Native-quality iOS & Android from a single Flutter or React Native codebase. Both stores, shipped in 30 days.
                 </p>
               </div>
             </CardContent>

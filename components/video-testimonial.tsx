@@ -2,14 +2,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export interface VideoTestimonial {
-  /** File name inside /public/videos, e.g. "video1.mp4" */
-  video: string;
-  name: string;
-  role: string;
-}
+import type { VideoTestimonial } from "@/data/video-testimonials";
+export type { VideoTestimonial };
 
-const VIDEO_DIR = "/videos/";
+export const VIDEO_DIR = "/videos/";
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
 
@@ -197,9 +193,12 @@ const SKIP_SECONDS = 5;
 export const VideoLightbox = ({
   item,
   onClose,
+  startAt = 0,
 }: {
   item: VideoTestimonial;
   onClose: () => void;
+  /** Seconds to start from, e.g. where a story was when it went full screen. */
+  startAt?: number;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
@@ -300,6 +299,9 @@ export const VideoLightbox = ({
           src={VIDEO_DIR + item.video}
           playsInline
           preload="auto"
+          onLoadedMetadata={(e) => {
+            if (startAt > 0) e.currentTarget.currentTime = startAt;
+          }}
           onClick={togglePlay}
           onTimeUpdate={(e) => {
             const v = e.currentTarget;

@@ -2,6 +2,7 @@
 import React, { useCallback, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { VideoCard, VideoLightbox, type VideoTestimonial } from "@/components/video-testimonial";
+import TestimonialStories from "@/components/testimonial-stories";
 
 interface Testimonial {
   id: string;
@@ -61,11 +62,9 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-// Video testimonials — files live in /public/videos. Add just the file name
-// (mp4, webm, mov…), the person's name and their designation.
-const videoTestimonials: VideoTestimonial[] = [
-  { video: "kent-mclaurin.mp4", name: "Kent McLaurin 🇺🇸", role: "Co-founder, KLMATM Digital LLC" },
-];
+// Video testimonials now live in data/video-testimonials.ts and show as stories
+// above the wall. The wall itself is text only; put videos here to mix any back in.
+const wallVideos: VideoTestimonial[] = [];
 
 // ─── Mixing videos into the wall ─────────────────────────────────────────────
 
@@ -95,13 +94,13 @@ const buildLanes = (textLanes: Testimonial[][], videos: VideoTestimonial[], ever
 // Desktop: 3 vertical columns
 const desktopLanes = buildLanes(
   [testimonials.slice(0, 3), testimonials.slice(2, 6), testimonials.slice(4)],
-  videoTestimonials,
+  wallVideos,
 );
 
 // Mobile: 3 horizontal rows (alternating direction)
 const mobileLanes = buildLanes(
   [testimonials.slice(0, 4), [...testimonials].reverse().slice(0, 4), testimonials.slice(2, 6)],
-  videoTestimonials,
+  wallVideos,
 );
 
 // ─── Card ────────────────────────────────────────────────────────────────────
@@ -227,13 +226,14 @@ const InfiniteTestimonialCarousel = () => {
 
   return (
     <div className="w-full py-12">
-      {/* Leave a Review button */}
-      <div className="max-w-7xl mx-auto px-6 mb-12 flex justify-end">
+      {/* Stories (left, lined up with the first column) + Leave a Review (right) */}
+      <div className="max-w-7xl mx-auto px-6 mb-12 flex flex-col gap-8 md:flex-row md:items-center">
+        <TestimonialStories className="min-w-0 md:flex-1" />
         <a
           href="https://g.page/r/CdL3ncLslU_kEBM/review"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center border border-[#EAEFFF] px-6 py-3 rounded-full hover:bg-[#EAEFFF] hover:text-[#101010] transition-colors text-lg font-medium text-[#EAEFFF]"
+          className="inline-flex shrink-0 self-end md:self-auto items-center justify-center border border-[#EAEFFF] px-6 py-3 rounded-full hover:bg-[#EAEFFF] hover:text-[#101010] transition-colors text-lg font-medium text-[#EAEFFF]"
         >
           <svg className="mr-3 h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

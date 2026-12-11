@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type RefObject } from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { motion } from "framer-motion"
 import type { SiteConfig } from "@/data/site-config"
 
 type CapsuleState = SiteConfig["availabilityCapsule"]["available"]
@@ -44,33 +44,35 @@ export default function ProjectAvailabilityCapsule({
 
   useEffect(() => {
     const heroElement = heroRef.current
+    if (!heroElement) return
 
-    if (!heroElement) {
-      return
+    // Hide the capsule as soon as whatever follows the hero (the testimonials
+    // divider) starts entering the screen, i.e. once the hero's bottom edge
+    // rises above the bottom of the viewport. On short screens where that is
+    // already true at load, it stays until the visitor starts scrolling.
+    const MIN_SCROLL = 120
+    const LEAD = 80 // start fading slightly before the next section shows up
+    const HYSTERESIS = 24 // keeps it from flickering at the boundary
+    let raf = 0
+
+    const update = () => {
+      raf = 0
+      const heroBottom = heroElement.getBoundingClientRect().bottom + window.scrollY
+      const hideAt = Math.max(heroBottom - window.innerHeight - LEAD, MIN_SCROLL)
+      const y = window.scrollY
+      setIsHeroVisible((visible) => (visible ? y < hideAt : y < hideAt - HYSTERESIS))
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
     }
 
-    // Debounce: a fast scroll can briefly flicker the intersection ratio
-    // across the threshold, toggling the capsule in and out for a frame.
-    let debounceTimeout: ReturnType<typeof setTimeout> | null = null
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (debounceTimeout) clearTimeout(debounceTimeout)
-        debounceTimeout = setTimeout(() => {
-          setIsHeroVisible(entry.isIntersecting)
-        }, 100)
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -18% 0px",
-      }
-    )
-
-    observer.observe(heroElement)
-
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
     return () => {
-      if (debounceTimeout) clearTimeout(debounceTimeout)
-      observer.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
     }
   }, [heroRef])
 
@@ -109,8 +111,6 @@ export default function ProjectAvailabilityCapsule({
   const glowColor = config.acceptingProjects ? "rgba(61, 255, 122, 0.35)" : "rgba(255, 90, 90, 0.35)"
 
   return (
-    <AnimatePresence>
-      {isHeroVisible && (
         <motion.div
           ref={capsuleRef}
           onHoverStart={() => {
@@ -123,11 +123,18 @@ export default function ProjectAvailabilityCapsule({
           }}
           onClick={expandWithAutoCollapse}
           aria-label={`${currentState.label} ${currentState.description}`}
+          aria-hidden={!isHeroVisible}
+          // Always mounted: framer alone drives opacity and position, so there is
+          // no remount and no CSS transition fighting it (that caused the pop).
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 40, scale: 0.96 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="group fixed bottom-5 right-4 z-40 flex w-[min(calc(100vw-2rem),22rem)] cursor-default items-start rounded-full bg-[#101010]/70 px-4 py-3 text-left opacity-70 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-[width,opacity,transform] duration-300 ease-out hover:opacity-90 sm:bottom-7 sm:right-7 sm:w-[22rem] sm:hover:w-[30rem]"
+          animate={
+            isHeroVisible
+              ? { opacity: isExpanded ? 0.92 : 0.72, y: 0, scale: 1 }
+              : { opacity: 0, y: 40, scale: 0.96 }
+          }
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          style={{ pointerEvents: isHeroVisible ? "auto" : "none" }}
+          className="group fixed bottom-5 right-4 z-40 flex w-[min(calc(100vw-2rem),22rem)] cursor-default items-start rounded-full bg-[#101010]/70 px-4 py-3 text-left shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-[width] duration-300 ease-out sm:bottom-7 sm:right-7 sm:w-[22rem] sm:hover:w-[30rem]"
         >
           <motion.span
             initial={false}
@@ -177,7 +184,5 @@ export default function ProjectAvailabilityCapsule({
             </motion.span>
           </span>
         </motion.div>
-      )}
-    </AnimatePresence>
   )
 }

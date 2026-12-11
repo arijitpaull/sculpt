@@ -23,8 +23,8 @@ export const metadata = {
   
   // Enhanced basic meta tags
   title: {
-    default: "SCULPT - App Development Agency | Full-Stack Development & AI Solutions",
-    template: "%s | SCULPT - Expert App & AI Development"
+    default: "SCULPT - AI-Native Development Agency | Launch-Ready Apps in 30 Days",
+    template: "%s | SCULPT - AI-Native Development Agency"
   },
   icons: {
     icon: [
@@ -41,7 +41,7 @@ export const metadata = {
     shortcut: '/favicon.ico',
   },
   
-  description: "SCULPT is a premium software agency specializing in mobile app AI models, and web apps development, and logo design and branding. Hire through Fiverr, Linkedin, or work directly with our agency for custom software solutions.",
+  description: "SCULPT is an AI-native app development agency. We use AI to design, build and ship mobile apps and SaaS products, launch-ready in 30 days: design in week one, a working backend in week two, a usable app in week three, and a test build on your phone in week four.",
   
   keywords: [
     // Primary keywords
@@ -101,8 +101,8 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "SCULPT - App Development Agency",
-    title: "SCULPT - Premium App Development Agency",
-    description: "Transform your digital vision into reality with SCULPT's expert app developers. Specializing in mobile apps, web development, and AI solutions. Available on Fiverr, Upwork, or direct hire.",
+    title: "SCULPT - AI-Native Development Agency | Launch-Ready in 30 Days",
+    description: "SCULPT is an AI-native development agency. AI does the heavy lifting and our engineers steer it, so your mobile app or SaaS goes from idea to launch-ready in 30 days.",
     url: "https://www.sculptvisions.in",
     locale: "en_US",
     images: [
@@ -128,8 +128,8 @@ export const metadata = {
     card: "summary_large_image",
     site: "@sculptvisions",
     creator: "@sculptvisions",
-    title: "SCULPT - Expert App Development Agency",
-    description: "Premium development agency for mobile apps, web development & AI solutions.",
+    title: "SCULPT - AI-Native Development Agency",
+    description: "AI-native agency building mobile apps and SaaS, launch-ready in 30 days.",
     images: ["/images/s_banner.webp"],
   },
 
@@ -195,8 +195,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* Hero scale for large screens. The hero is laid out for a ~14" laptop
+            (1512x900); bigger screens zoom the whole hero by the same factor,
+            limited by width or height (whichever is tighter), with no upper cap.
+            Runs before paint so the hero never jumps on load. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function s(){var z=Math.max(1,Math.min(innerWidth/1512,innerHeight/900));document.documentElement.style.setProperty('--hero-zoom',String(z))}s();addEventListener('resize',s)})();`,
+          }}
+        />
         {/* Canonical Link */}
         <link rel="canonical" href="https://www.sculptvisions.in" />
 
@@ -471,7 +480,7 @@ export default function RootLayout({
                   name: "What is SCULPT's project delivery timeline?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Project timelines vary based on complexity and requirements. Simple mobile apps typically take 2-4 weeks, while complex applications with AI features may take 2-6 months. We provide detailed project timelines during our consultation phase and maintain regular communication throughout development."
+                    text: "Most apps are launch-ready in about 30 days. As an AI-native agency we use AI throughout the build: your app is designed in week one, the backend works in week two, the full app is usable in week three, and a test build is on your phone in week four. Larger platforms with heavy AI or infrastructure take longer, and we give you an exact timeline during the consultation."
                   }
                 }
               ]

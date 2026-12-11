@@ -25,7 +25,7 @@ export const pricingTiers: PricingTier[] = [
       "A control room to run it without touching code",
       "A landing page to launch from",
     ],
-    scope: "Up to ~15 build sprints · ~4–6 weeks",
+    scope: "Up to ~15 build sprints · ~4 weeks",
     care: "Care from $250/mo · first month free",
   },
   {
@@ -42,7 +42,7 @@ export const pricingTiers: PricingTier[] = [
       "Safe payments and subscriptions",
       "A clear view of how people actually use the product",
     ],
-    scope: "Up to ~30 build sprints · ~8–10 weeks",
+    scope: "Up to ~30 build sprints · ~5–6 weeks",
     care: "Care from $450/mo · first month free",
   },
   {
@@ -58,7 +58,7 @@ export const pricingTiers: PricingTier[] = [
       "Infrastructure that holds under real traffic",
       "Automated pipelines that keep it shipping reliably",
     ],
-    scope: "Up to ~50+ build sprints · 12+ weeks",
+    scope: "Up to ~50+ build sprints · 8+ weeks",
     care: "Care from $750/mo · first month free",
   },
 ]

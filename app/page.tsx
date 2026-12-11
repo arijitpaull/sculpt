@@ -19,6 +19,7 @@ import dynamic from "next/dynamic"
 import CountryCodeDropdown from "@/components/country-code-dropdown"
 import MarqueeDivider from "@/components/marquee-divider"
 import { pricingTiers } from "@/lib/pricingData"
+import { HeroWeekWindows } from "@/components/hero-week-windows"
 
 // Below-fold components — dynamically imported to reduce initial bundle
 const InfiniteTestimonialCarousel = dynamic(
@@ -1375,7 +1376,12 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-<section className="relative overflow-hidden flex flex-col items-center justify-center px-6 pt-32 pb-20 md:pt-48 md:pb-32" ref={headerRef}>
+<section
+  className="relative overflow-hidden flex flex-col items-center justify-center px-6 pt-32 pb-20 md:pt-48 md:pb-32"
+  ref={headerRef}
+  // Scales the entire hero together on screens bigger than a 14" laptop (see layout.tsx)
+  style={{ zoom: "var(--hero-zoom, 1)" }}
+>
   
   {/* Background video */}
   <div className="absolute inset-0 z-0">
@@ -1397,35 +1403,11 @@ export default function Home() {
     )}
   </div>
 
+  {/* Floating week-by-week windows (desktop only) */}
+  <HeroWeekWindows />
+
   {/* ── TEXT BLOCK ── */}
   <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center space-y-8">
-
-    {/* Badge */}
-<motion.div
-  initial={{ opacity: 0, y: -16 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.05, duration: 0.5 }}
-  className="inline-flex items-center gap-2 rounded-full border border-[#EAEFFF]/15 bg-[#EAEFFF]/5 px-3 py-1.5 text-sm text-[#EAEFFF]/70 backdrop-blur-sm"
->
-  <span
-    style={{
-      display: 'inline-block',
-      width: '8px',
-      height: '8px',
-      minWidth: '8px',
-      minHeight: '8px',
-      borderRadius: '50%',
-      background: '#EAEFFF',
-      boxShadow: '0 0 6px rgba(234,239,255,0.8)',
-      verticalAlign: 'middle',
-      position: 'relative',
-      top: '-1.5px',
-    }}
-  />
-  <span style={{ lineHeight: '1', verticalAlign: 'middle' }}>
-    Trusted by founders in 🇳🇱 🇺🇸 🇦🇺 🇮🇳 🇬🇧
-  </span>
-</motion.div>
 
     {/* Headline — word-by-word fade + blur in */}
     <h1
@@ -1438,7 +1420,7 @@ export default function Home() {
         { text: "idea," },
         { text: "launch-ready", dim: true, breakAfter: true },
         { text: "in" },
-        { text: "60" },
+        { text: "30" },
         { text: "days." },
       ].map((word, index) => (
         <span key={index}>
@@ -1457,7 +1439,7 @@ export default function Home() {
 
     {/* Subheadline — word-by-word fade in, no blur, right after the headline */}
     <p className="mx-auto max-w-2xl text-lg text-[#EAEFFF]/60 md:text-xl leading-relaxed">
-      {"We design, build, and ship production-ready mobile apps and SaaS products, so you can start acquiring users, not managing developers."
+      {"We're an AI-native development agency. AI does the heavy lifting and our engineers steer it, so your mobile app or SaaS goes from idea to your phone in 30 days."
         .split(" ")
         .map((word, index) => (
           <span key={index}>
@@ -1529,7 +1511,7 @@ export default function Home() {
         width={600}
         height={450}
         className="w-full h-auto object-contain drop-shadow-2xl"
-        sizes="(max-width: 640px) 0px, (max-width: 1024px) 35vw, 360px"
+        sizes="(max-width: 640px) 0px, (max-width: 1024px) 35vw, (min-width: 1600px) 800px, 360px"
         quality={85}
       />
     </motion.div>
@@ -1548,7 +1530,7 @@ export default function Home() {
         height={750}
         className="w-full h-auto object-contain drop-shadow-2xl"
         priority
-        sizes="(max-width: 640px) 0px, (max-width: 1024px) 90vw, 900px"
+        sizes="(max-width: 640px) 0px, (max-width: 1024px) 90vw, (min-width: 1600px) 1400px, 900px"
         quality={85}
       />
     </motion.div>
@@ -1566,7 +1548,7 @@ export default function Home() {
         width={300}
         height={600}
         className="w-full h-auto object-contain drop-shadow-2xl"
-        sizes="(max-width: 640px) 0px, (max-width: 1024px) 20vw, 210px"
+        sizes="(max-width: 640px) 0px, (max-width: 1024px) 20vw, (min-width: 1600px) 600px, 210px"
         quality={85}
       />
     </motion.div>
@@ -1609,7 +1591,7 @@ export default function Home() {
         {/* Animated Divider - FLOW */}
         <MarqueeDivider word="FLOW" reverse className="py-12" />
 <div className="text-center pb-8 -mt-4">
-  <h2 className="text-[#EAEFFF]/50 text-3xl md:text-xxl font-medium">From idea to App Store. Our exact process.</h2>
+  <h2 className="text-[#EAEFFF]/50 text-3xl md:text-xxl font-medium">From idea to App Store in 30 days. Our exact process.</h2>
 </div>
 {/* Flow Section — Timeline */}
 <section id="flow" className="py-0 px-6 relative">
@@ -1654,10 +1636,10 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          We design every screen in Figma: flows, components, and a full design system. You review and approve before development begins. No surprises in the build phase.
+          Week one. AI explores layouts in hours, then our designers refine every screen in Figma: flows, components, and a full design system. You approve the design by day 7, before development begins.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
-          {["Figma designs", "User flows", "Component system", "Your approval"].map((tag) => (
+          {["Week 1", "AI-assisted design", "Figma designs", "Your approval"].map((tag) => (
             <span key={tag} className="px-4 py-2 bg-[#EAEFFF]/5 border border-[#EAEFFF]/10 rounded-full text-[#EAEFFF]/50 text-base">
               {tag}
             </span>
@@ -1671,10 +1653,10 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          We build with Flutter, Next.js, Supabase, and custom AI integrations. Weekly progress updates keep you in the loop. Production-ready code from day one.
+          Weeks two and three. Our engineers build alongside AI agents in Flutter, Next.js and Supabase. The backend works by day 14 and the whole app is usable by day 21, with progress updates every few days.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
-          {["Flutter", "Next.js", "Supabase", "AI integrations", "Weekly updates"].map((tag) => (
+          {["Weeks 2–3", "AI-accelerated build", "Flutter", "Next.js", "Supabase"].map((tag) => (
             <span key={tag} className="px-4 py-2 bg-[#EAEFFF]/5 border border-[#EAEFFF]/10 rounded-full text-[#EAEFFF]/50 text-base">
               {tag}
             </span>
@@ -1688,10 +1670,10 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          We handle App Store and Play Store submissions, web hosting setup, domain configuration, and go-live support. Your product ships ready to acquire users.
+          Week four. A test build lands on your phone through TestFlight and Play testing by day 28, then we handle store submissions, hosting, domains, and go-live. Launch-ready in 30 days.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
-          {["App Store", "Play Store", "Web hosting", "Go-live support"].map((tag) => (
+          {["Week 4", "Test build on your phone", "App Store", "Play Store", "Go-live support"].map((tag) => (
             <span key={tag} className="px-4 py-2 bg-[#EAEFFF]/5 border border-[#EAEFFF]/10 rounded-full text-[#EAEFFF]/50 text-base">
               {tag}
             </span>

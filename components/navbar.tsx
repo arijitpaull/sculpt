@@ -33,7 +33,7 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
 
   // Labels fade + width collapses
   const labelOpacity = useTransform(progress, [0, 0.4], [1, 0])
-  const labelMaxWidth = useTransform(progress, [0, 0.35], ["90px", "0px"])
+  const labelMaxWidth = useTransform(progress, [0, 0.35], ["120px", "0px"])
 
   // Logo container shrinks
   const logoContainerWidth = useTransform(progress, [0, 1], ["180px", "52px"])
@@ -120,7 +120,7 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
                 <Icon className="h-5 w-5 text-[#EAEFFF] shrink-0" />
                 <motion.span
                   style={{ opacity: labelOpacity, maxWidth: labelMaxWidth }}
-                  className="overflow-hidden whitespace-nowrap text-sm text-[#EAEFFF]/80 font-medium leading-none inline-flex items-center"
+                  className="overflow-x-clip whitespace-nowrap text-[22px] text-[#EAEFFF]/80 font-medium leading-none inline-block [text-box:trim-both_cap_alphabetic]"
                 >
                   {label}
                 </motion.span>
