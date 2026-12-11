@@ -1653,7 +1653,7 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          Weeks two and three. Our engineers build alongside AI agents in Flutter, Next.js and Supabase. The backend works by day 14 and the whole app is usable by day 21, with progress updates every few days.
+          Weeks two and three. Our engineers build alongside AI agents in Flutter, Next.js and Supabase. The backend works by the second week and the whole app is usable by the third week, with progress updates every few days.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           {["Weeks 2–3", "AI-accelerated build", "Flutter", "Next.js", "Supabase"].map((tag) => (

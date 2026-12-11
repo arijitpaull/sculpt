@@ -494,7 +494,25 @@ const StoryRow = ({ children }: { children: React.ReactNode }) => {
     const ro = new ResizeObserver(update)
     ro.observe(el)
     Array.from(el.children).forEach((c) => ro.observe(c))
-    return () => ro.disconnect()
+
+    // Vertical wheel scrolling must reach Lenis so the page keeps moving over the row.
+    // Only sideways gestures (trackpad swipe, or shift + wheel) are kept here, to scroll the row.
+    const onWheel = (e: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth) return
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+      if (!sideways && !e.shiftKey) return
+      e.stopPropagation()
+      if (!sideways) {
+        // Shift + mouse wheel on Windows reports deltaY: turn it into a sideways scroll.
+        e.preventDefault()
+        el.scrollLeft += e.deltaY
+      }
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => {
+      ro.disconnect()
+      el.removeEventListener("wheel", onWheel)
+    }
   }, [update, children])
 
   const mask = `linear-gradient(to right, transparent 0, #000 ${fade.left ? FADE : 0}px, #000 calc(100% - ${
@@ -505,8 +523,7 @@ const StoryRow = ({ children }: { children: React.ReactNode }) => {
     <div
       ref={ref}
       onScroll={update}
-      // Lenis would otherwise grab wheel events over the row.
-      data-lenis-prevent
+      data-story-row
       onPointerDown={(e) => {
         if (e.pointerType !== "mouse" || !ref.current) return
         drag.current = { down: true, moved: false, x: e.clientX, scroll: ref.current.scrollLeft }
