@@ -1615,23 +1615,6 @@ export default function Home() {
     ),
   },
   {
-    title: "Advance Transfer",
-    content: (
-      <div className="space-y-6 pb-4">
-        <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          A 50% advance secures your slot in our build queue. Projects start from $3,000, you'll know the full cost upfront with no hidden fees, ever.
-        </p>
-        <div className="flex flex-wrap gap-3 mt-6">
-          {["50% advance", "Fixed pricing", "Slot confirmed", "No hidden costs"].map((tag) => (
-            <span key={tag} className="px-4 py-2 bg-[#EAEFFF]/5 border border-[#EAEFFF]/10 rounded-full text-[#EAEFFF]/50 text-base">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  {
     title: "UX Design",
     content: (
       <div className="space-y-6 pb-4">
