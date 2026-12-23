@@ -20,11 +20,13 @@ export default function LegalPage({
   eyebrow,
   title,
   intro,
+  updated = LEGAL_UPDATED,
   children,
 }: {
   eyebrow: string
   title: string
   intro: ReactNode
+  updated?: string
   children: ReactNode
 }) {
   return (
@@ -41,7 +43,7 @@ export default function LegalPage({
       <article className="max-w-3xl mx-auto px-6 pt-8 pb-24">
         <p className="text-sm text-[#EAEFFF]/50 mb-3">{eyebrow}</p>
         <h1 className="text-3xl md:text-5xl font-medium mb-4">{title}</h1>
-        <p className="text-sm text-[#EAEFFF]/50 mb-8">Last updated {LEGAL_UPDATED}</p>
+        <p className="text-sm text-[#EAEFFF]/50 mb-8">Last updated {updated}</p>
         <div className="text-lg text-[#EAEFFF]/80 leading-relaxed mb-14 max-w-2xl">{intro}</div>
 
         {children}

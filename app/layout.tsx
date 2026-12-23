@@ -404,13 +404,6 @@ export default function RootLayout({
                     closes: "18:00",
                     validFrom: "2024-01-01",
                     validThrough: "2026-12-31"
-                  },
-                  aggregateRating: {
-                    "@type": "AggregateRating",
-                    ratingValue: "4.9",
-                    reviewCount: "50",
-                    bestRating: "5",
-                    worstRating: "1"
                   }
                 },
                 {
@@ -442,7 +435,7 @@ export default function RootLayout({
           }}
         />
 
-        {/* SoftwareApplication + ItemList + Review schemas for E-E-A-T */}
+        {/* SoftwareApplication + ItemList schemas for E-E-A-T */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -472,8 +465,7 @@ export default function RootLayout({
                   applicationCategory: "SocialNetworkingApplication",
                   operatingSystem: "iOS, Android",
                   description: "AI-powered dating app built with Flutter and OpenAI, developed by SCULPT",
-                  author: { "@id": "https://www.sculptvisions.in/#organization" },
-                  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "120", bestRating: "5" }
+                  author: { "@id": "https://www.sculptvisions.in/#organization" }
                 },
                 {
                   "@type": "SoftwareApplication",
@@ -498,27 +490,6 @@ export default function RootLayout({
                   operatingSystem: "iOS, Android",
                   description: "AI-generated music app using OpenAI audio models, developed by SCULPT",
                   author: { "@id": "https://www.sculptvisions.in/#organization" }
-                },
-                {
-                  "@type": "Review",
-                  author: { "@type": "Person", name: "Sarah M." },
-                  reviewBody: "SCULPT delivered our app in under 60 days. The quality was exceptional, it launched on the App Store and immediately hit our download targets.",
-                  reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-                  itemReviewed: { "@id": "https://www.sculptvisions.in/#professional-service" }
-                },
-                {
-                  "@type": "Review",
-                  author: { "@type": "Person", name: "James K." },
-                  reviewBody: "Best development agency I've worked with. Professional, fast, and the final product exceeded my expectations.",
-                  reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-                  itemReviewed: { "@id": "https://www.sculptvisions.in/#professional-service" }
-                },
-                {
-                  "@type": "Review",
-                  author: { "@type": "Person", name: "Priya R." },
-                  reviewBody: "SCULPT built our Flutter app from scratch. The UI was stunning and the code quality meant zero post-launch bugs.",
-                  reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-                  itemReviewed: { "@id": "https://www.sculptvisions.in/#professional-service" }
                 }
               ]
             })

@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site-config"
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "How working with SCULPT works: proposals, the Blueprint, payments, ownership of your code, app store launches, support, Care plans and the rules for using this website.",
+    "How working with SCULPT works: proposals, the Blueprint, payments, ownership of your code, app store launches, support, maintenance plans and the rules for using this website.",
   alternates: {
     canonical: "https://www.sculptvisions.in/terms-and-conditions",
   },
@@ -18,6 +18,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms & Conditions"
+      updated="23 December 2026"
       intro={
         <p>
           These terms cover your use of this website and the services SCULPT provides: designing, building, launching
@@ -59,11 +60,16 @@ export default function TermsPage() {
 
       <LegalSection title="4. Payments">
         <ul>
-          <li>A 50% advance confirms your project and reserves your slot in our build queue.</li>
           <li>
-            The remaining balance is due before handoff. Any other milestones and due dates are set out in your
-            proposal and invoices.
+            <strong>50% advance.</strong> This confirms your project and reserves your slot in our build queue.
           </li>
+          <li>
+            <strong>25% at the mid-project milestone.</strong> Your proposal says what that milestone is.
+          </li>
+          <li>
+            <strong>25% final payment.</strong> This is due when the work is finished, before handoff.
+          </li>
+          <li>Maintenance after launch is separate and optional. Section 11 explains how it is billed.</li>
           <li>
             Our fees do not include third-party costs such as Apple and Google developer accounts, hosting, domains,
             paid APIs, AI usage or other subscriptions. These are billed to accounts in your name wherever possible,
@@ -140,16 +146,27 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="11. Support after launch and Care plans">
+      <LegalSection title="11. Support after launch and maintenance plans">
         <p>
           Every build includes 30 days of free support after handoff, covering bugs in the work we delivered. New
           features and changes are not included.
         </p>
         <p>
-          After that, you can move to a Care plan for ongoing maintenance, which covers bug fixes, performance
-          monitoring and new feature releases. Care plans are billed monthly, and the first month is free. The price,
-          what is covered, the length of the plan and the notice needed to end it are set out in your Care agreement.
+          After that, you can choose a maintenance plan, which covers bug fixes, performance monitoring and new
+          feature releases. It works like this:
         </p>
+        <ul>
+          <li>The plan is a 1-year contract, billed monthly.</li>
+          <li>The first month is free.</li>
+          <li>
+            The monthly fee is up to 20% of your project price. It starts from $250 a month for apps and SaaS
+            platforms, and from $100 a month for landing pages and websites.
+          </li>
+          <li>
+            Your exact fee, what is covered and the notice needed to end the plan are set out in your maintenance
+            agreement before you sign up.
+          </li>
+        </ul>
       </LegalSection>
 
       <LegalSection title="12. Third-party services">

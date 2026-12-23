@@ -13,7 +13,6 @@ import {
 } from "framer-motion";
 import { createContext, useContext, useEffect, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight } from "lucide-react";
 import { projects as allProjects } from "@/data/projects";
 import {
   AIIntegrationArt,
@@ -40,7 +39,7 @@ type Service = {
   art: ComponentType;
   projects?: string[]; // project slugs from data/projects.ts
   comingSoon?: boolean;
-  link?: { href: string; label: string }; // makes the whole card open that page
+  link?: { href: string; label: string; image: string }; // makes the whole card open that page; image is a landscape screenshot of it
 };
 
 const SERVICES: Service[] = [
@@ -72,12 +71,12 @@ const SERVICES: Service[] = [
       "Animated landing pages and small business websites that turn visitors into customers. Live in 7 days, $700–$1,200.",
     tags: ["Custom design", "Scroll animation", "Call booking", "SEO"],
     art: LandingArt,
-    link: { href: "/landing-pages", label: "See the websites" },
+    link: { href: "/landing-pages", label: "See the websites", image: "/images/landing-pages-preview.webp" },
   },
   {
     title: "Maintenance",
     pitch:
-      "Bug fixes, performance monitoring and new feature releases after launch, from $250/month with your first month free.",
+      "Bug fixes, monitoring and new features after launch, for up to 20% of your project price a month. From $250 for apps and SaaS, from $100 for landing pages. First month free.",
     tags: ["Bug fixes", "Monitoring", "Feature releases", "Store updates"],
     art: MaintenanceArt,
   },
@@ -107,13 +106,20 @@ function useMedia(query: string) {
 }
 
 // ── Project preview that follows the cursor ─────────────────────────────────
-// Pointing at a project name shows its thumbnail beside the cursor. It follows the
+// Pointing at a project name (or "See the websites") shows its picture beside the cursor. It follows the
 // cursor and stays while you are near that name; it goes once you move further away
 // than LEAVE_DISTANCE, or switches when you point at another name.
 
-type Preview = { slug: string; image: string; el: HTMLElement; x: number; y: number };
+type Preview = { slug: string; image: string; landscape?: boolean; el: HTMLElement; x: number; y: number };
 const PreviewContext = createContext<((p: Preview) => void) | null>(null);
 const LEAVE_DISTANCE = 110;
+
+// Size on screen: project thumbnails are portrait, page screenshots are landscape.
+const previewSize = (landscape?: boolean) => {
+  const vw = window.innerWidth;
+  const w = landscape ? Math.min(560, Math.max(300, vw * 0.26)) : Math.min(260, Math.max(150, vw * 0.12));
+  return { width: w, height: landscape ? w * (10 / 16) : w * (1300 / 1032) };
+};
 
 function ProjectPreview({ preview, onLeave }: { preview: Preview | null; onLeave: () => void }) {
   const x = useMotionValue(0);
@@ -128,8 +134,7 @@ function ProjectPreview({ preview, onLeave }: { preview: Preview | null; onLeave
       return;
     }
     const place = (cx: number, cy: number, jump: boolean) => {
-      const w = Math.min(260, Math.max(150, window.innerWidth * 0.12));
-      const h = w * (1300 / 1032);
+      const { width: w, height: h } = previewSize(preview.landscape);
       // to the right of the cursor, or to the left when there is no room
       const nx = cx + 28 + w > window.innerWidth - 12 ? cx - 28 - w : cx + 28;
       const ny = Math.min(Math.max(cy - h / 2, 12), window.innerHeight - h - 12);
@@ -161,8 +166,8 @@ function ProjectPreview({ preview, onLeave }: { preview: Preview | null; onLeave
   return createPortal(
     <motion.div
       aria-hidden="true"
-      style={{ x: sx, y: sy, width: "clamp(150px, 12vw, 260px)" }}
-      className="pointer-events-none fixed left-0 top-0 z-[70] aspect-[1032/1300]"
+      style={{ x: sx, y: sy }}
+      className="pointer-events-none fixed left-0 top-0 z-[70]"
     >
       <AnimatePresence>
         {preview ? (
@@ -170,11 +175,15 @@ function ProjectPreview({ preview, onLeave }: { preview: Preview | null; onLeave
             key={preview.slug}
             src={preview.image}
             alt=""
+            style={previewSize(preview.landscape)}
             initial={{ opacity: 0, scale: 0.85, rotate: -3 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute inset-0 h-full w-full rounded-2xl object-cover shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)]"
+            className={`absolute left-0 top-0 max-w-none rounded-2xl object-cover shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)] ${
+              // the page screenshot is as dark as the cards, so it needs an edge
+              preview.landscape ? "ring-1 ring-[#EAEFFF]/20" : ""
+            }`}
           />
         ) : null}
       </AnimatePresence>
@@ -212,16 +221,35 @@ function Title({ s }: { s: Service }) {
   );
 }
 
-// Shows that the card opens something. Fills in while the card is hovered.
-function OpenCue({ label }: { label: string }) {
+const LINK_ROW = "flex flex-wrap items-center gap-x-[0.35em] text-[clamp(14px,1vw,22px)] text-[#EAEFFF]/50";
+const TEXT_LINK =
+  "text-[#EAEFFF]/85 underline decoration-[#EAEFFF]/30 underline-offset-4 transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#EAEFFF]";
+
+// The link on a card that opens its own page. It sits above the card-wide link so it can
+// show the preview, and is skipped by the keyboard because the title already goes there.
+function PageLink({ link }: { link: NonNullable<Service["link"]> }) {
+  const showPreview = useContext(PreviewContext);
   return (
-    <span
-      aria-hidden="true"
-      className="inline-flex items-center gap-[0.6em] rounded-full border-2 border-[#EAEFFF] px-[1.2em] py-[0.55em] text-[clamp(14px,1vw,22px)] font-bold text-[#EAEFFF] transition-colors duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-[#EAEFFF] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#101010]"
-    >
-      {label}
-      <ArrowRight className="h-[1.1em] w-[1.1em] transition-transform duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1" />
-    </span>
+    <p className={LINK_ROW}>
+      <Link
+        href={link.href}
+        tabIndex={-1}
+        onMouseEnter={(e) =>
+          showPreview?.({
+            slug: link.href,
+            image: link.image,
+            landscape: true,
+            el: e.currentTarget,
+            x: e.clientX,
+            y: e.clientY,
+          })
+        }
+        className={`relative z-20 ${TEXT_LINK}`}
+      >
+        {link.label}
+      </Link>
+      <span aria-hidden="true">→</span>
+    </p>
   );
 }
 
@@ -233,7 +261,7 @@ function ProjectLinks({ slugs }: { slugs?: string[] }) {
   if (!items.length) return null;
 
   return (
-    <p className={`flex flex-wrap items-center gap-x-[0.35em] text-[clamp(14px,1vw,22px)] text-[#EAEFFF]/50`}>
+    <p className={LINK_ROW}>
       <span>See it in</span>
       {items.map((p, i) => (
         <span key={p.slug}>
@@ -242,7 +270,7 @@ function ProjectLinks({ slugs }: { slugs?: string[] }) {
             onMouseEnter={(e) =>
               showPreview?.({ slug: p.slug, image: p.image, el: e.currentTarget, x: e.clientX, y: e.clientY })
             }
-            className="text-[#EAEFFF]/85 underline decoration-[#EAEFFF]/30 underline-offset-4 transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#EAEFFF]"
+            className={TEXT_LINK}
           >
             {p.title}
           </Link>
@@ -316,7 +344,7 @@ function Row({
               ))}
             </ul>
             <ProjectLinks slugs={s.projects} />
-            {s.link ? <OpenCue label={s.link.label} /> : null}
+            {s.link ? <PageLink link={s.link} /> : null}
           </div>
         </div>
 
@@ -340,7 +368,7 @@ function Row({
             <p className={`text-[clamp(16px,1.3vw,30px)] leading-[1.4] text-[#EAEFFF]/75`}>{s.pitch}</p>
             <div className="mt-auto">
               <ProjectLinks slugs={s.projects} />
-              {s.link ? <OpenCue label={s.link.label} /> : null}
+              {s.link ? <PageLink link={s.link} /> : null}
             </div>
           </div>
           <div className="relative col-span-3">

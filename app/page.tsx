@@ -1690,7 +1690,7 @@ export default function Home() {
     content: (
       <div className="space-y-6 pb-4">
         <p className="text-[#EAEFFF]/70 text-2xl md:text-4xl leading-relaxed max-w-xl">
-          The relationship doesn't end at handoff. Most clients move into a year-long app maintenance contract, from $250/month with your first month free, covering bug fixes, performance monitoring, and new feature releases so your app keeps running smoothly and keeps growing its user base.
+          The relationship doesn't end at handoff. Most clients move into a year-long maintenance contract, from $250/month for apps and SaaS and $100/month for landing pages, with your first month free. It covers bug fixes, performance monitoring, and new feature releases so your product keeps running smoothly and keeps growing its user base.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           {["1-year contract", "Bug fixes", "Performance monitoring", "Feature releases"].map((tag) => (

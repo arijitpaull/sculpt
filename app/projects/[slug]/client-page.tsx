@@ -59,19 +59,16 @@ export default function ClientProjectPage({ project }: ClientProjectPageProps) {
               "softwareVersion": "1.0",
               "screenshot": project.gallery.map(img => `https://www.sculptvisions.in${img}`)
             },
-            "review": {
-              "@type": "Review",
-              "reviewBody": project.testimonial.quote,
-              "author": {
-                "@type": "Person",
-                "name": project.testimonial.author
-              },
-              "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5"
-              }
-            }
+            // Only real client quotes, and no star rating, since clients did not give one
+            ...(project.testimonial.quote && project.testimonial.author
+              ? {
+                  "review": {
+                    "@type": "Review",
+                    "reviewBody": project.testimonial.quote,
+                    "author": { "@type": "Person", "name": project.testimonial.author },
+                  },
+                }
+              : {}),
           })
         }}
       />
@@ -255,12 +252,6 @@ export default function ClientProjectPage({ project }: ClientProjectPageProps) {
           </span>
         </footer>
       </blockquote>
-      <div style={{display: "none"}}>
-        <span itemProp="reviewRating" itemScope itemType="https://schema.org/Rating">
-          <meta itemProp="ratingValue" content="5" />
-          <meta itemProp="bestRating" content="5" />
-        </span>
-      </div>
     </>
   )}
 </div>
