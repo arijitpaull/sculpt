@@ -37,6 +37,9 @@ export default function LandingPagesView() {
         <Questions />
       </main>
       <Close />
+      {/* iPhone Safari paints its bottom bar in the colour of whatever sticks to the bottom of the
+          screen, and kept the green of the last sample site. This strip is what it finds instead. */}
+      <div aria-hidden="true" className="fixed inset-x-0 bottom-0 z-40 h-1 bg-[#101010] md:hidden" />
       <BookingModal open={booking.open} liked={booking.liked} onClose={close} />
     </BookingContext.Provider>
   )
