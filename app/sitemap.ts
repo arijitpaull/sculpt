@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { projects } from '@/data/projects'
+import { sampleImage, sampleSites } from '@/data/sample-sites'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.sculptvisions.in'
@@ -11,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/landing-pages`,
+      lastModified: new Date('2026-12-23'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+      images: sampleSites.map((s) => `${baseUrl}${sampleImage(s.id)}`),
     },
     {
       url: `${baseUrl}/#about`,

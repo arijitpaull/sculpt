@@ -206,9 +206,6 @@ export default function RootLayout({
             __html: `(function(){function s(){var z=Math.max(1,Math.min(innerWidth/1512,innerHeight/900));document.documentElement.style.setProperty('--hero-zoom',String(z))}s();addEventListener('resize',s)})();`,
           }}
         />
-        {/* Canonical Link */}
-        <link rel="canonical" href="https://www.sculptvisions.in" />
-
         {/* Preload critical fonts — eliminates render-blocking on mobile */}
         <link rel="preload" as="font" href="/fonts/HelveticaNeue.woff2" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" as="font" href="/fonts/HelveticaNeue-Medium.woff2" type="font/woff2" crossOrigin="anonymous" />
@@ -361,6 +358,16 @@ export default function RootLayout({
                       },
                       {
                         "@type": "Offer",
+                        url: "https://www.sculptvisions.in/landing-pages",
+                        itemOffered: {
+                          "@type": "Service",
+                          "@id": "https://www.sculptvisions.in/landing-pages#service",
+                          name: "Landing Page Design",
+                          description: "Custom animated landing pages and small business websites, live in 7 days for $700–$1,200"
+                        }
+                      },
+                      {
+                        "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
                           name: "AI Development",
@@ -435,58 +442,6 @@ export default function RootLayout({
           }}
         />
 
-        {/* FAQ Schema for LLM optimization */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: "What services does SCULPT provide?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "SCULPT provides comprehensive app development services including mobile app development for iOS and Android, web development using modern frameworks like Next.js and React, AI development and chatbot creation, UI/UX design, and custom software solutions. We work with clients through Fiverr, Upwork, or direct hire."
-                  }
-                },
-                {
-                  "@type": "Question", 
-                  name: "How can I hire SCULPT for my project?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "You can hire SCULPT through multiple channels: 1) Find us on Fiverr as a top-rated app developer, 2) Connect with us on Upwork for larger projects, 3) Contact us directly through our website at sculptvisions.in for custom quotes and enterprise solutions, or 4) Book a consultation call to discuss your project requirements."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  name: "What technologies does SCULPT use for app development?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "SCULPT uses cutting-edge technologies including Flutter and React Native for mobile apps, Next.js and React for web development, OpenAI and custom AI models for AI solutions, Supabase and Firebase for backend services, and modern design tools for UI/UX. We choose the best technology stack for each project's specific requirements."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  name: "Does SCULPT work with startups and enterprise clients?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Yes, SCULPT works with clients of all sizes - from individual entrepreneurs and startups to large enterprises. We offer scalable solutions and flexible engagement models to match your budget and requirements, whether you need a simple MVP or a complex enterprise application."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  name: "What is SCULPT's project delivery timeline?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Most apps are launch-ready in about 30 days. As an AI-native agency we use AI throughout the build: your app is designed in week one, the backend works in week two, the full app is usable in week three, and a test build is on your phone in week four. Larger platforms with heavy AI or infrastructure take longer, and we give you an exact timeline during the consultation."
-                  }
-                }
-              ]
-            })
-          }}
-        />
         {/* SoftwareApplication + ItemList + Review schemas for E-E-A-T */}
         <script
           type="application/ld+json"
@@ -574,8 +529,8 @@ export default function RootLayout({
         <SmoothScroll />
         {/* Enhanced SEO Header Content for LLM Understanding */}
         <div style={{ display: "none" }} itemScope itemType="https://schema.org/Organization">
-          <h1 itemProp="name">SCULPT - Premium App Development Agency</h1>
-          <h2 itemProp="slogan">Expert Mobile App, Web Development & AI Solutions</h2>
+          <p itemProp="name">SCULPT - Premium App Development Agency</p>
+          <p itemProp="slogan">Expert Mobile App, Web Development & AI Solutions</p>
           
           <div itemProp="description">
             <p>SCULPT is a leading software agency specializing in custom mobile app development, modern web applications, and innovative AI solutions. Our expert team of developers creates high-quality digital experiences for startups, SMEs, and enterprise clients worldwide.</p>

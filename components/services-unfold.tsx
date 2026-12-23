@@ -13,11 +13,13 @@ import {
 } from "framer-motion";
 import { createContext, useContext, useEffect, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
+import { ArrowRight } from "lucide-react";
 import { projects as allProjects } from "@/data/projects";
 import {
   AIIntegrationArt,
   MobileArt,
   SaasArt,
+  LandingArt,
   MaintenanceArt,
   MarketingArt,
 } from "@/components/service-illustrations";
@@ -38,6 +40,7 @@ type Service = {
   art: ComponentType;
   projects?: string[]; // project slugs from data/projects.ts
   comingSoon?: boolean;
+  link?: { href: string; label: string }; // makes the whole card open that page
 };
 
 const SERVICES: Service[] = [
@@ -62,6 +65,14 @@ const SERVICES: Service[] = [
       "Auth, billing, multi-tenancy, everything a paying product needs before you acquire your first user.",
     tags: ["Next.js", "Supabase", "Auth", "Billing", "Dashboards"],
     art: SaasArt,
+  },
+  {
+    title: "Landing Pages",
+    pitch:
+      "Animated landing pages and small business websites that turn visitors into customers. Live in 7 days, $700–$1,200.",
+    tags: ["Custom design", "Scroll animation", "Call booking", "SEO"],
+    art: LandingArt,
+    link: { href: "/landing-pages", label: "See the websites" },
   },
   {
     title: "Maintenance",
@@ -187,6 +198,33 @@ function ComingSoon() {
   );
 }
 
+// Stretches over the whole card, so a click anywhere opens the service's own page.
+const COVER =
+  "after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-[#EAEFFF]";
+
+function Title({ s }: { s: Service }) {
+  return s.link ? (
+    <Link href={s.link.href} className={COVER}>
+      {s.title}
+    </Link>
+  ) : (
+    <>{s.title}</>
+  );
+}
+
+// Shows that the card opens something. Fills in while the card is hovered.
+function OpenCue({ label }: { label: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex items-center gap-[0.6em] rounded-full border-2 border-[#EAEFFF] px-[1.2em] py-[0.55em] text-[clamp(14px,1vw,22px)] font-bold text-[#EAEFFF] transition-colors duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-[#EAEFFF] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#101010]"
+    >
+      {label}
+      <ArrowRight className="h-[1.1em] w-[1.1em] transition-transform duration-300 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1" />
+    </span>
+  );
+}
+
 function ProjectLinks({ slugs }: { slugs?: string[] }) {
   const showPreview = useContext(PreviewContext);
   const items = (slugs ?? [])
@@ -255,14 +293,18 @@ function Row({
       }
       className={`relative ${GAP}`}
     >
-      <article className={`${CARD} ${CARD_H}`}>
+      <article
+        className={`${CARD} ${CARD_H} ${
+          s.link ? "transition-colors duration-300 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#262626]" : ""
+        }`}
+      >
         {/* phones and tablets: illustration on top, then the words */}
         <div className="lg:hidden">
           <div className="aspect-[16/10] w-full px-6 pt-6">{playing && !desktop ? <Art /> : null}</div>
           <div className={`space-y-4 ${PAD_X} ${PAD_Y}`}>
             <div className="flex items-baseline gap-3">
               <span className="text-sm tabular-nums text-[#EAEFFF]/45">{num(i)}</span>
-              <h3 className="text-[clamp(2rem,7vw,3rem)] font-medium leading-none text-[#EAEFFF]">{s.title}</h3>
+              <h3 className="text-[clamp(2rem,7vw,3rem)] font-medium leading-none text-[#EAEFFF]"><Title s={s} /></h3>
             </div>
             {s.comingSoon ? <ComingSoon /> : null}
             <p className="text-base leading-relaxed text-[#EAEFFF]/75 sm:text-lg">{s.pitch}</p>
@@ -274,6 +316,7 @@ function Row({
               ))}
             </ul>
             <ProjectLinks slugs={s.projects} />
+            {s.link ? <OpenCue label={s.link.label} /> : null}
           </div>
         </div>
 
@@ -284,7 +327,7 @@ function Row({
           </span>
           <div className={`col-span-3 ${PAD_Y} flex flex-col items-start gap-[0.9vw]`}>
             <h3 className={`text-[clamp(2.25rem,2.9vw,5rem)] font-medium leading-[0.95] text-[#EAEFFF] ${GLOW}`}>
-              {s.title}
+              <Title s={s} />
             </h3>
             {s.comingSoon ? <ComingSoon /> : null}
           </div>
@@ -297,6 +340,7 @@ function Row({
             <p className={`text-[clamp(16px,1.3vw,30px)] leading-[1.4] text-[#EAEFFF]/75`}>{s.pitch}</p>
             <div className="mt-auto">
               <ProjectLinks slugs={s.projects} />
+              {s.link ? <OpenCue label={s.link.label} /> : null}
             </div>
           </div>
           <div className="relative col-span-3">

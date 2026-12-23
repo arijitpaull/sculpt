@@ -9,12 +9,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const prev = prevPathname.current
-    const isGoingToProject = pathname.startsWith("/projects/")
-    const isComingFromProject = prev?.startsWith("/projects/")
+    const isInnerPage = (path?: string | null) =>
+      Boolean(path?.startsWith("/projects/") || path === "/landing-pages")
 
-    // Only scroll to top when navigating INTO a project page
-    // When coming back from a project, let the browser restore position
-    if (isGoingToProject && !isComingFromProject) {
+    // Only scroll to top when navigating INTO a project or service page
+    // When coming back from one, let the browser restore position
+    if (isInnerPage(pathname) && !isInnerPage(prev)) {
       window.scrollTo(0, 0)
     }
 

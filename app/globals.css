@@ -59,6 +59,15 @@ html::-webkit-scrollbar {
   -webkit-touch-callout: none;
 }
 
+/* The tight letter-spacing above makes a word's box narrower than its last letter. While a
+   word animates, Safari crops it to that box, then the missing edge pops back at the end.
+   This gives an animated word room for its whole letters without moving anything. */
+.glyph-room {
+  display: inline-block;
+  padding: 0.3em 0.2em;
+  margin: -0.3em -0.2em;
+}
+
 /* Form fields still need normal text selection so people can edit what they type */
 input,
 textarea,

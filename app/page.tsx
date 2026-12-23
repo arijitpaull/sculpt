@@ -20,6 +20,7 @@ import CountryCodeDropdown from "@/components/country-code-dropdown"
 import MarqueeDivider from "@/components/marquee-divider"
 import { pricingTiers } from "@/lib/pricingData"
 import { HeroWeekWindows } from "@/components/hero-week-windows"
+import HomeFaq from "@/components/seo/home-faq"
 
 // Below-fold components — dynamically imported to reduce initial bundle
 const InfiniteTestimonialCarousel = dynamic(
@@ -1210,6 +1211,7 @@ export default function Home() {
 
   return (
     <>
+      <HomeFaq />
       {/* Floating Header */}
       <Navbar onLetsBuildClick={openLetsBuild} />
 
@@ -1428,7 +1430,8 @@ export default function Home() {
             initial={{ opacity: 0, filter: "blur(8px)" }}
             animate={{ opacity: word.dim ? 0.4 : 1, filter: "blur(0px)" }}
             transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-            style={{ color: '#EAEFFF', display: "inline-block" }}
+            className="glyph-room"
+            style={{ color: '#EAEFFF' }}
           >
             {word.text}
           </motion.span>
@@ -1447,7 +1450,7 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 1.2 + index * 0.04 }}
-              style={{ display: "inline-block" }}
+              className="glyph-room"
             >
               {word}
             </motion.span>{" "}

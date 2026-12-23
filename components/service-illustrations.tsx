@@ -332,6 +332,63 @@ export function SaasArt() {
   );
 }
 
+// ── Landing Pages: a page builds, scrolls, and a visitor books a call ─────
+export function LandingArt() {
+  const D = 6;
+  const clipId = `svc-page-${useId().replace(/:/g, "")}`;
+  return (
+    <Stage viewBox="40 20 320 230">
+      <rect x="50" y="28" width="300" height="214" rx="12" fill={SURF} stroke={FG} strokeOpacity="0.3" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={66 + i * 11} cy="41" r="3" fill={FG} fillOpacity="0.25" />
+      ))}
+      <clipPath id={clipId}>
+        <rect x="51" y="53" width="298" height="188" rx="6" />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <motion.g {...seq(D, { opacity: show(0.02, 0.92, 0.04), y: [[0, 0], [0.34, 0], [0.5, -150], [1, -150]] })}>
+          {/* headline, line by line */}
+          {[150, 112].map((w, i) => (
+            <motion.rect key={w} x={200 - w / 2} y={72 + i * 19} width={w} height="12" rx="4" fill={FG} fillOpacity="0.8"
+              {...seq(D, { scaleX: [[0, 0], [0.05 + i * 0.04, 0], [0.12 + i * 0.04, 1], [1, 1]] })} />
+          ))}
+          {/* the picture rises in */}
+          <motion.g {...seq(D, { y: [[0, 90], [0.14, 90], [0.26, 0], [1, 0]] })}>
+            <rect x="96" y="120" width="208" height="104" rx="8" fill={FG} fillOpacity="0.1" stroke={FG} strokeOpacity="0.12" />
+            <path d="M96 206 L150 158 L186 190 L224 148 L304 212 V216 a8 8 0 0 1 -8 8 H104 a8 8 0 0 1 -8 -8 Z" fill={FG} fillOpacity="0.22" />
+            <circle cx="264" cy="146" r="9" fill={FG} fillOpacity="0.4" />
+          </motion.g>
+          {/* further down the page: three points and the button */}
+          {[82, 164, 246].map((x, i) => (
+            <motion.g key={x} {...seq(D, { opacity: [[0, 0], [0.42 + i * 0.03, 0], [0.48 + i * 0.03, 1], [1, 1]] })}>
+              <rect x={x} y="250" width="72" height="50" rx="7" fill={FG} fillOpacity="0.08" stroke={FG} strokeOpacity="0.1" />
+              <rect x={x + 9} y="262" width="30" height="6" rx="3" fill={FG} fillOpacity="0.6" />
+              <rect x={x + 9} y="276" width="50" height="4" rx="2" fill={FG} fillOpacity="0.25" />
+              <rect x={x + 9} y="285" width="40" height="4" rx="2" fill={FG} fillOpacity="0.25" />
+            </motion.g>
+          ))}
+          <motion.g {...seq(D, { scale: [[0, 1], [0.66, 1], [0.685, 0.93], [0.72, 1], [1, 1]] })}>
+            <rect x="142" y="324" width="116" height="32" rx="16" fill={FG} />
+            <rect x="172" y="337" width="56" height="6" rx="3" fill="#101010" />
+          </motion.g>
+          {/* booked */}
+          <motion.g {...seq(D, { opacity: [[0, 0], [0.71, 0], [0.75, 1], [1, 1]], scale: [[0, 0.7], [0.71, 0.7], [0.77, 1], [1, 1]] })}>
+            <rect x="142" y="324" width="116" height="32" rx="16" fill="#101010" stroke={FG} strokeWidth="1.5" />
+            <motion.path d="M191 340 l7 7 l13 -14" stroke={FG} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+              {...seq(D, { pathLength: [[0, 0], [0.75, 0], [0.81, 1], [1, 1]] })} />
+          </motion.g>
+        </motion.g>
+      </g>
+      <motion.path d="M0 0 L0 14 L4 10 L7 17 L9.5 16 L6.5 9 L12 9 Z" fill={FG} stroke="#101010" strokeWidth="1"
+        {...seq(D, {
+          opacity: show(0.54, 0.88),
+          x: [[0, 310], [0.54, 310], [0.65, 224], [0.76, 224], [0.88, 290], [1, 290]],
+          y: [[0, 224], [0.54, 224], [0.65, 190], [0.76, 190], [0.88, 224], [1, 224]],
+        })} />
+    </Stage>
+  );
+}
+
 // ── Maintenance: monitored, patched, released ────────────────────────────
 export function MaintenanceArt() {
   const D = 4.5;

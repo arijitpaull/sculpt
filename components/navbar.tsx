@@ -120,7 +120,8 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
                 <Icon className="h-5 w-5 text-[#EAEFFF] shrink-0" />
                 <motion.span
                   style={{ opacity: labelOpacity, maxWidth: labelMaxWidth }}
-                  className="overflow-x-clip whitespace-nowrap text-[22px] text-[#EAEFFF]/80 font-medium leading-none inline-block [text-box:trim-both_cap_alphabetic]"
+                  // The padding keeps the tail of the g and the last letter from being cropped
+                  className="-my-[0.3em] -mr-[0.2em] py-[0.3em] pr-[0.2em] overflow-x-clip whitespace-nowrap text-[22px] text-[#EAEFFF]/80 font-medium leading-none inline-block [text-box:trim-both_cap_alphabetic]"
                 >
                   {label}
                 </motion.span>
