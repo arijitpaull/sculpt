@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Instagram, Linkedin, Mail } from "lucide-react"
 import { socialLinks } from "@/data/social-links"
 import { siteConfig } from "@/data/site-config"
+import SantaCap from "@/components/winter/santa-cap"
 
 const NAV_LINKS = [
   { icon: Instagram, label: "Instagram", key: "Instagram" },
@@ -35,12 +36,17 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
   const labelOpacity = useTransform(progress, [0, 0.4], [1, 0])
   const labelMaxWidth = useTransform(progress, [0, 0.35], ["120px", "0px"])
 
-  // Logo container shrinks
-  const logoContainerWidth = useTransform(progress, [0, 1], ["180px", "52px"])
+  // Logo container shrinks (8px of it is padding, so the cap is not cut off on the left)
+  const logoContainerWidth = useTransform(progress, [0, 1], ["188px", "60px"])
 
   // Full logo fades out early, compact logo fades in
   const fullLogoOpacity = useTransform(progress, [0, 0.3], [1, 0])
   const compactLogoOpacity = useTransform(progress, [0.2, 0.5], [0, 1])
+
+  // The Santa cap slides from the S of the wordmark to the S symbol as one turns into the other
+  const capX = useTransform(progress, [0.1, 0.4], [8, 22])
+  const capY = useTransform(progress, [0.1, 0.4], [11.4, 7.6])
+  const capScale = useTransform(progress, [0.1, 0.4], [0.8, 1])
 
   const [isDesktop, setIsDesktop] = useState(false)
   useEffect(() => {
@@ -81,7 +87,7 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
         {/* LEFT: cross-fading logo — no separator */}
         <motion.div
           style={{ maxWidth: logoContainerWidth }}
-          className="relative shrink-0 flex items-center overflow-hidden"
+          className="relative -ml-2 pl-2 shrink-0 flex items-center overflow-x-clip"
         >
           <Link href="/" className="relative flex items-center" style={{ width: "180px" }}>
             {/* Expanded: full wordmark */}
@@ -98,6 +104,9 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
               style={{ opacity: compactLogoOpacity }}
               className="absolute left-0 h-11 w-auto object-contain object-left"
             />
+            <motion.span style={{ x: capX, y: capY, scale: capScale }} className="absolute left-0 top-0 h-0 w-0 origin-top-left">
+              <SantaCap size={20.3} />
+            </motion.span>
             {/* Invisible spacer so Link has height */}
             <span className="invisible h-11 w-12 block" />
           </Link>
@@ -154,7 +163,8 @@ export default function Navbar({ onLetsBuildClick }: NavbarProps) {
           border border-[#303030]/30 shadow-2xl
         "
       >
-        <Link href="/">
+        <Link href="/" className="relative">
+          <SantaCap left={20} top={6.9} size={18.4} />
           <img
             src="/images/sculpt_logo.webp"
             alt={siteConfig.name}

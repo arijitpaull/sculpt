@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import SantaCap from "@/components/winter/santa-cap"
 import type { ReactNode } from "react"
 
 // Shared shell for /privacy-policy and /terms-and-conditions.
@@ -32,7 +33,8 @@ export default function LegalPage({
   return (
     <main className="min-h-screen bg-[#101010] text-[#EAEFFF]">
       <header className="max-w-3xl mx-auto px-6 pt-10 pb-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="relative flex items-center">
+          <SantaCap left={8.9} top={8.1} size={17.7} />
           <Image src="/images/sculpt_logo_full.webp" alt="SCULPT" width={120} height={32} priority />
         </Link>
         <Link href="/" className="text-sm text-[#EAEFFF]/60 hover:text-[#EAEFFF] transition-colors">

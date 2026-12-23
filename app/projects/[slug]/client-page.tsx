@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft, ArrowRight } from "lucide-react"
+import SantaCap from "@/components/winter/santa-cap"
 import type { Project } from "@/data/projects"
 import { siteConfig } from "@/data/site-config"
 import ProjectLinks from "@/components/project-links"
@@ -83,7 +84,8 @@ export default function ClientProjectPage({ project }: ClientProjectPageProps) {
         >
           <div className="bg-[#202020]/50 backdrop-blur-md rounded-full px-6 py-3 flex items-center space-x-8 border border-[#303030]/30 shadow-2xl">
             {/* Logo */}
-            <Link href="/" className="text-xl font-bold tracking-tighter text-[#EAEFFF]">
+            <Link href="/" className="relative text-xl font-bold tracking-tighter text-[#EAEFFF]">
+              <SantaCap left={6.8} top={7} size={12.5} />
               {siteConfig.name}
             </Link>
             
